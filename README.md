@@ -28,7 +28,7 @@ Built in Excel Solver for ALY6050 *Enterprise Analytics* (Northeastern Universit
 The 2023 version was an Excel Solver workbook and a written report. Revisiting it, I:
 
 1. **Re-implemented both models in Python** (SciPy's HiGHS for the LPs, SLSQP for the QP) and wrote [20 tests](tests/test_models.py) that pin the Python results to the Excel ones: both shipping costs, all six portfolio weights, and all eight frontier points, matching to at least five significant figures.
-2. **Found that the shipping LP has many optimal plans.** HiGHS returns a $2,674 plan different from Excel's, with 407 barrel-legs of handling against Excel's 331. For hazardous waste, less handling is better, so I added a second-stage tie-break that keeps cost at $2,674 and minimizes total handling. It lands exactly on the plan Excel reported.
+2. **Found that the shipping LP has many optimal plans.** HiGHS returns a $2,674 plan different from Excel's, with 407 barrel-legs of handling against Excel's 331. For hazardous waste, less handling is better, so I added tie-breaks that keep cost at $2,674: first minimize total handling (331 barrel-legs), then use as few relay plants as possible. Minimum handling alone still leaves one free choice (Pineville's 17 barrels for Macon can go via Morganton or via Morrisville, both $14). The relay rule settles it, giving a unique plan that matches the one Excel reported.
 3. **Mapped which routes are fixed and which are flexible.** Across all $2,674 plans, only two routes never change. Everything else can be traded off at no cost ([table](results/part1_route_flexibility.csv)).
 4. **Read the capacity constraints' dual values**, which say where expanding a site is worth paying for.
 5. **Restated risk in volatility, not just variance.** The original said risk "increases almost 7 times" from 10% to 13.5%. That is true of variance, but in standard deviation (the unit returns are quoted in) it is 2.6×.
@@ -137,7 +137,7 @@ pytest -q             # 20 tests, including parity with the 2023 Excel results
 ```
 src/optimization/
   data.py             case inputs + the Excel results used as test targets
-  transshipment.py    direct and transshipment LPs, handling tie-break, route flexibility
+  transshipment.py    direct and transshipment LPs, tie-breaks (handling, relay plants), route flexibility
   portfolio.py        Markowitz QP, efficient frontier, risk contributions
   figures.py          README charts
 run_all.py            end-to-end run
