@@ -1,0 +1,4 @@
+site,capacity,load_direct,load_transshipment,value_per_extra_bbl_direct,value_per_extra_bbl_transshipment
+Orangeburg,65.0,65.0,65.0,5.0,4.0
+Florence,80.0,80.0,80.0,2.0,1.0
+Macon,105.0,88.0,88.0,0.0,0.0

@@ -1,0 +1,12 @@
+origin,destination,min_barrels,max_barrels,fixed
+Rockhill,Orangeburg,65.0,65.0,True
+Pineville,Rockhill,36.0,36.0,True
+Denver,Morganton,45.0,83.0,False
+Morganton,Florence,42.0,80.0,False
+Morrisville,Macon,42.0,59.0,False
+Morganton,Macon,29.0,46.0,False
+Statesville,Denver,0.0,38.0,False
+Statesville,Morganton,0.0,38.0,False
+Statesville,Florence,0.0,38.0,False
+Pineville,Morganton,0.0,17.0,False
+Pineville,Morrisville,0.0,17.0,False

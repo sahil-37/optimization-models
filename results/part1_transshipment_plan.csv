@@ -1,0 +1,9 @@
+origin,destination,barrels,cost_per_bbl,cost
+Denver,Morganton,45.0,3.0,135.0
+Morganton,Florence,42.0,9.0,378.0
+Morganton,Macon,46.0,10.0,460.0
+Morrisville,Macon,42.0,11.0,462.0
+Pineville,Morganton,17.0,4.0,68.0
+Pineville,Rockhill,36.0,3.0,108.0
+Rockhill,Orangeburg,65.0,7.0,455.0
+Statesville,Florence,38.0,16.0,608.0

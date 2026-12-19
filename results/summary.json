@@ -1,0 +1,46 @@
+{
+  "part1_transport": {
+    "direct_cost": 2988.0,
+    "transshipment_cost": 2674.0,
+    "weekly_saving": 314.0,
+    "saving_pct": 0.10508701472556894,
+    "barrel_legs_direct": 233.0,
+    "barrel_legs_transshipment": 331.0,
+    "capacity_value_transshipment": {
+      "Orangeburg": 4.0,
+      "Florence": 1.0,
+      "Macon": 0.0
+    },
+    "routes_fixed_in_every_optimal_plan": [
+      {
+        "origin": "Rockhill",
+        "destination": "Orangeburg",
+        "max_barrels": 65.0
+      },
+      {
+        "origin": "Pineville",
+        "destination": "Rockhill",
+        "max_barrels": 36.0
+      }
+    ]
+  },
+  "part2_portfolio": {
+    "weights_at_11pct": {
+      "Bonds": 0.1898,
+      "High-tech stocks": 0.1086,
+      "Foreign stocks": 0.2708,
+      "Call options": 0.0479,
+      "Put options": 0.2545,
+      "Gold": 0.1283
+    },
+    "variance_at_11pct": 0.0007356354765792154,
+    "volatility_at_11pct": 0.027122600844668554,
+    "volatility_at_11pct_without_puts": 0.04625116762637383,
+    "global_min_variance": {
+      "return": 0.09238077115017329,
+      "volatility": 0.021467941826065238
+    },
+    "variance_ratio_13.5_vs_10": 6.803276546081018,
+    "volatility_ratio_13.5_vs_10": 2.608309135451743
+  }
+}
